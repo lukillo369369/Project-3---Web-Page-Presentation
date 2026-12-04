@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI and the Future of Work — Charts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header"><div class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">AI</span><span>AI &amp; the Future of Work</span></a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="charts.html" aria-current="page">Charts</a><a href="results.html">Results</a><a href="analysis.html">Analysis</a></nav>
+  </div></header>
+  <main class="chart-page">
+    <p class="eyebrow" style="color:var(--teal)">Survey data</p>
+    <h1 class="page-heading">Charts</h1>
+    <p class="intro">22 actual survey responses and 29 AI-generated comparison entries.</p>
+    <p id="chart-status" role="status">Loading charts…</p>
+    <noscript><p>Enable JavaScript to view the charts.</p></noscript>
+
+    <!-- These canvas IDs must match the IDs in the JavaScript below. -->
+    <section aria-labelledby="knowledge-title">
+      <h2 id="knowledge-title">AI knowledge and career concern ratings: actual respondents</h2>
+      <div class="pie-chart-grid">
+        <div class="pie-chart-panel">
+          <h3>AI knowledge</h3>
+          <div class="chart-container">
+            <canvas id="knowledgeChart" role="img"
+              aria-label="Pie chart showing the distribution of 22 actual respondents’ AI knowledge ratings from 1 to 10.">
+              AI knowledge rating proportions for actual respondents.
+            </canvas>
+          </div>
+        </div>
+        <div class="pie-chart-panel">
+          <h3>Career concern</h3>
+          <div class="chart-container">
+            <canvas id="concernChart" role="img"
+              aria-label="Pie chart showing the distribution of 22 actual respondents’ career concern ratings from 1 to 10.">
+              Career concern rating proportions for actual respondents.
+            </canvas>
+          </div>
+        </div>
+      </div>
+      <p class="note">Each pie shows the share of the 22 respondents who selected each rating for that question. Hover over a slice to see its count and percentage; open the table for exact counts.</p>
+      <details>
+        <summary>View rating counts</summary>
+        <table id="knowledge-data">
+          <caption>Number of actual respondents at each score</caption>
+          <thead><tr><th scope="col">Rating</th><th scope="col">AI knowledge</th><th scope="col">Career concern</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>1</td><td>2</td></tr>
+            <tr><th scope="row">2</th><td>1</td><td>2</td></tr>
+            <tr><th scope="row">3</th><td>5</td><td>4</td></tr>
+            <tr><th scope="row">4</th><td>2</td><td>3</td></tr>
+            <tr><th scope="row">5</th><td>0</td><td>4</td></tr>
+            <tr><th scope="row">6</th><td>7</td><td>1</td></tr>
+            <tr><th scope="row">7</th><td>0</td><td>4</td></tr>
+            <tr><th scope="row">8</th><td>4</td><td>0</td></tr>
+            <tr><th scope="row">9</th><td>1</td><td>1</td></tr>
+            <tr><th scope="row">10</th><td>1</td><td>1</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+    <section aria-labelledby="ratings-title">
+      <h2 id="ratings-title">Average ratings by response source (1–10)</h2>
+      <div class="chart-container">
+        <canvas id="ratingsChart" role="img" aria-describedby="ratings-data"
+          aria-label="Actual and AI-generated average ratings for AI knowledge, job replacement likelihood, and career concern.">
+          See the average ratings table below.
+        </canvas>
+      </div>
+      <details>
+        <summary>View average ratings</summary>
+        <table id="ratings-data">
+          <caption>Averages rounded to two decimal places</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Actual</th><th scope="col">AI</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">AI knowledge</th><td>5.41</td><td>5.62</td></tr>
+            <tr><th scope="row">Job replacement likelihood</th><td>3.95</td><td>4.59</td></tr>
+            <tr><th scope="row">Career concern</th><td>4.68</td><td>5.28</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <section aria-labelledby="support-title">
+      <h2 id="support-title">Support for AI advancement by response source</h2>
+      <div class="chart-container">
+        <canvas id="supportChart" role="img" aria-describedby="support-data"
+          aria-label="Support for AI advancement: Yes, No, and Maybe percentages within each response source.">
+          See the support percentages table below.
+        </canvas>
+      </div>
+      <details>
+        <summary>View support percentages</summary>
+        <table id="support-data">
+          <caption>Share within each source group, rounded to two decimal places</caption>
+          <thead><tr><th scope="col">Answer</th><th scope="col">Actual (n = 22)</th><th scope="col">AI (n = 29)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Yes</th><td>31.82%</td><td>41.38%</td></tr>
+            <tr><th scope="row">No</th><td>31.82%</td><td>20.69%</td></tr>
+            <tr><th scope="row">Maybe</th><td>36.36%</td><td>37.93%</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+  </main>
+
+  <!-- Load Chart.js first. This page needs internet access for the CDN. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <!-- To use a separate charts.js file, move the following script into it. -->
+  <script>
+"use strict";
+
+// Chart.js 4: all values are entered directly from the Project 02 chart data.
+// Actual survey responses: n = 22. AI-generated comparison entries: n = 29.
+if (typeof Chart === "undefined") {
+  document.getElementById("chart-status").textContent =
+    "Chart.js could not load. Connect to the internet and reload this page.";
+} else {
+  document.getElementById("chart-status").hidden = true;
+
+  const actualColor = "#47ff6f"; // This color is used for actual survey responses. Light Green.
+  const aiColor = "#ff4747"; // Bright Red-Orange. This color is used for AI-generated comparison entries.
+  const ratingColors = ["#2563eb", "#e8792e", "#2f855a", "#c2415a", "#7c3aed", "#ca8a04", "#0891b2", "#db2777", "#4b5563", "#65a30d"];
+
+  Chart.defaults.font.family = "'DM Sans', 'Segoe UI', sans-serif";
+  Chart.defaults.font.size = 14;
+  Chart.defaults.color = "#111111";
+
+  // Each chart fills its own .chart-container element.
+  const commonOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: false,
+    plugins: {
+      legend: {
+        position: "top",
+        labels: { boxWidth: 14, boxHeight: 14, padding: 20 }
+      }
+    }
+  };
+
+  // GRAPH 1: Separate pies show each rating distribution as a share of its 22 responses.
+  const ratingLabels = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
+  const ratingPieOptions = {
+    ...commonOptions,
+    plugins: {
+      ...commonOptions.plugins,
+      legend: {
+        position: "right",
+        labels: { boxWidth: 12, boxHeight: 12, padding: 9, font: { size: 12 } }
+      },
+      tooltip: {
+        callbacks: {
+          label: (context) => {
+            const count = context.parsed;
+            const total = context.dataset.data.reduce((sum, value) => sum + value, 0);
+            const percentage = total ? (count / total * 100).toFixed(1) : "0.0";
+            return context.label + ": " + count +
+              (count === 1 ? " respondent" : " respondents") + " (" + percentage + "%)";
+          }
+        }
+      }
+    }
+  };
+
+  const createRatingPie = (canvasId, counts) => {
+    new Chart(document.getElementById(canvasId), {
+      type: "pie",
+      data: {
+        labels: ratingLabels,
+        datasets: [{
+          data: counts,
+          backgroundColor: ratingColors,
+          borderColor: "#ffffff",
+          borderWidth: 2
+        }]
+      },
+      options: ratingPieOptions
+    });
+  };
+
+  createRatingPie("knowledgeChart", [1, 1, 5, 2, 0, 7, 0, 4, 1, 1]);
+  createRatingPie("concernChart", [2, 2, 4, 3, 4, 1, 4, 0, 1, 1]);
+  // GRAPH 2: A grouped bar chart of the three average ratings.
+  new Chart(document.getElementById("ratingsChart"), {
+    type: "bar",
+    data: {
+      labels: [
+        ["AI knowledge", "(1–10)"],
+        ["Job replacement likelihood", "(1–10)"],
+        ["Career concern", "(1–10)"]
+      ],
+      datasets: [
+        {
+          label: "Actual average",
+          data: [5.409090909090909, 3.9545454545454546, 4.681818181818182],
+          backgroundColor: actualColor,
+          categoryPercentage: 0.58,
+          barPercentage: 1
+        },
+        {
+          label: "AI average",
+          data: [5.620689655172414, 4.586206896551724, 5.275862068965517],
+          backgroundColor: aiColor,
+          categoryPercentage: 0.58,
+          barPercentage: 1
+        }
+      ]
+    },
+    options: {
+      ...commonOptions,
+      plugins: {
+        ...commonOptions.plugins,
+        tooltip: {
+          callbacks: {
+            label: (context) =>
+              context.dataset.label + ": " + context.parsed.y.toFixed(2)
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { autoSkip: false, maxRotation: 0, font: { size: 12 } },
+          border: { color: "#111111", dash: [6, 5] },
+          grid: { color: "#D0D0D0", drawTicks: false }
+        },
+        y: {
+          beginAtZero: true,
+          max: 6,
+          title: {
+            display: true,
+            text: "Average rating",
+            font: { size: 17 }
+          },
+          ticks: {
+            stepSize: 1,
+            callback: (value) => Number(value).toFixed(1)
+          },
+          border: { color: "#111111", dash: [6, 5] },
+          grid: { color: "#D0D0D0", drawTicks: false }
+        }
+      }
+    }
+  });
+
+  // GRAPH 3: Percentages use each source group's own total (22 or 29).
+  // Actual counts: Yes 7, No 7, Maybe 8.
+  // AI-generated counts: Yes 12, No 6, Maybe 11.
+  new Chart(document.getElementById("supportChart"), {
+    type: "bar",
+    data: {
+      labels: ["Yes", "No", "Maybe"],
+      datasets: [
+        {
+          label: "Actual %",
+          data: [31.81818181818182, 31.81818181818182, 36.36363636363637],
+          backgroundColor: actualColor,
+          categoryPercentage: 0.58,
+          barPercentage: 1
+        },
+        {
+          label: "AI %",
+          data: [41.37931034482759, 20.689655172413794, 37.93103448275862],
+          backgroundColor: aiColor,
+          categoryPercentage: 0.58,
+          barPercentage: 1
+        }
+      ]
+    },
+    options: {
+      ...commonOptions,
+      plugins: {
+        ...commonOptions.plugins,
+        tooltip: {
+          callbacks: {
+            label: (context) =>
+              context.dataset.label + ": " + context.parsed.y.toFixed(2) + "%"
+          }
+        }
+      },
+      scales: {
+        x: {
+          border: { color: "#111111", dash: [6, 5] },
+          grid: { color: "#D0D0D0", drawTicks: false }
+        },
+        y: {
+          beginAtZero: true,
+          max: 45,
+          title: {
+            display: true,
+            text: "Share within each source",
+            font: { size: 17 }
+          },
+          ticks: {
+            stepSize: 5,
+            callback: (value) => value + "%"
+          },
+          border: { color: "#111111", dash: [6, 5] },
+          grid: { color: "#D0D0D0", drawTicks: false }
+        }
+      }
+    }
+  });
+}
+  </script>
+  <footer class="site-footer"><div class="site-footer-inner"><span>© 2026 Cole Davidson</span><span>A survey project on AI and work</span></div></footer>
+</body>
+</html>
+
